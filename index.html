@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOVAI — สื่อประชาสัมพันธ์บุหรี่ไฟฟ้าด้วย AI</title>
+  <meta name="description" content="Website Public Relations Media Campaign E-Cigarette AI-Powered — รู้ทันพิษภัย ประเมินความเสี่ยง วางแผนเลิกบุหรี่ไฟฟ้าด้วย AI และคลังสื่อประชาสัมพันธ์">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#/home" class="brand" data-anno="[01] โลโก้และชื่อเว็บไซต์">
+        <img src="assets/logo.svg" alt="" width="40" height="40">
+        <span class="brand-text">
+          <strong>NOVAI</strong>
+          <small data-i18n="brandSub">สื่อประชาสัมพันธ์บุหรี่ไฟฟ้าด้วย AI</small>
+        </span>
+      </a>
+
+      <nav class="mainnav" id="mainnav" data-anno="[02] เมนูนำทาง" aria-label="เมนูหลัก">
+        <a href="#/home" data-route="home" data-i18n="navHome">หน้าแรก</a>
+        <a href="#/learn" data-route="learn" data-i18n="navLearn">รู้ทันพิษภัย</a>
+        <a href="#/assess" data-route="assess" data-i18n="navAssess">ประเมินความเสี่ยง</a>
+        <a href="#/planner" data-route="planner plan" data-i18n="navPlan">แผนเลิกด้วย AI</a>
+        <a href="#/hub" data-route="hub" data-i18n="navHub">คลังสื่อ PR</a>
+        <a href="#/help" data-route="help" data-i18n="navHelp">ติดต่อ/ขอความช่วยเหลือ</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-craving" id="openCraving" type="button" title="โหมดรับมืออาการอยาก">
+          <span aria-hidden="true">🫁</span><span class="hide-sm" data-i18n="cravingBtn">อยากสูบตอนนี้</span>
+        </button>
+        <button class="icon-btn" id="annoToggle" type="button" title="แสดง/ซ่อนคำอธิบายส่วนประกอบ" aria-pressed="false">ⓘ</button>
+        <a class="icon-btn" href="#/settings" title="ตั้งค่า" aria-label="ตั้งค่า">⚙</a>
+        <a class="user-chip" href="#/login" id="userChip">
+          <span class="avatar" id="userAvatar">?</span><span class="hide-sm" id="userName">เข้าสู่ระบบ</span>
+        </a>
+        <button class="icon-btn hamburger" id="hamburger" type="button" aria-label="เมนู" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= 1. HOME ================= -->
+    <section class="view" id="view-home">
+      <div class="hero">
+        <canvas id="smoke" aria-hidden="true"></canvas>
+        <div class="container hero-inner">
+          <div class="hero-copy" data-anno="[03] หัวข้อหลักและคำโปรย">
+            <span class="pill">🛡️ แคมเปญรณรงค์ · ขับเคลื่อนด้วย AI</span>
+            <h1>ควันหวาน… <span class="grad">แต่พิษไม่หวาน</span></h1>
+            <p class="lead">สื่อสารประเด็นสำคัญเรื่องบุหรี่ไฟฟ้าอย่างตรงไปตรงมา ประเมินความเสี่ยงของตัวเอง
+              วางแผนดูแลปอด และเลิกได้สำเร็จด้วยผู้ช่วย AI ที่ออกแบบแผนเฉพาะคุณ</p>
+            <div class="hero-cta" data-anno="[04] ปุ่มเริ่มใช้งานหลัก">
+              <a class="btn btn-primary btn-lg" href="#/assess">ประเมินความเสี่ยง</a>
+              <a class="btn btn-accent btn-lg" href="#/planner">เริ่มแผนเลิกด้วย AI</a>
+              <a class="btn btn-ghost btn-lg" href="#/hub">ดูสื่อประชาสัมพันธ์ →</a>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="lung-orb">
+              <img src="assets/logo.svg" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="stats" id="homeStats" data-anno="[05] การ์ดสรุปข้อเท็จจริงสำคัญ"></div>
+
+        <div class="section-head">
+          <h2>แคมเปญและสื่อล่าสุด</h2>
+          <a href="#/hub" class="link">ดูทั้งหมด →</a>
+        </div>
+        <div class="news-strip" id="newsStrip" data-anno="[06] แถบข่าว/แคมเปญล่าสุด"></div>
+
+        <div class="feature-grid">
+          <a class="feature" href="#/assess"><span class="f-ico">🩺</span><h3>ประเมินความเสี่ยง</h3><p>ตอบคำถามสั้น ๆ แล้ว AI จะสรุประดับความเสี่ยงและอาการที่ต้องระวัง</p></a>
+          <a class="feature" href="#/planner"><span class="f-ico">🧭</span><h3>แผนเลิกเฉพาะบุคคล</h3><p>ตารางรายวัน 14 / 30 / 60 วัน พร้อมวิธีรับมือสิ่งกระตุ้นของคุณ</p></a>
+          <button class="feature" type="button" data-open-craving><span class="f-ico">🫁</span><h3>โหมดรับมืออาการอยาก</h3><p>ฝึกหายใจตามจังหวะ 2–3 นาที เพื่อผ่านช่วงอยากนิโคติน</p></button>
+          <a class="feature" href="#/profile"><span class="f-ico">📈</span><h3>ติดตามความคืบหน้า</h3><p>ดูวันที่งดได้ เงินที่เก็บได้ และบันทึกอารมณ์/อาการย้อนหลัง</p></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LEARN (รู้ทันพิษภัย) ================= -->
+    <section class="view" id="view-learn">
+      <div class="container narrow-head">
+        <h1 class="page-title">รู้ทันพิษภัยบุหรี่ไฟฟ้า</h1>
+        <p class="muted">แตะที่อวัยวะเพื่อดูผลกระทบ และพลิกการ์ดเพื่อดูความเชื่อผิด ๆ ที่พบบ่อย</p>
+      </div>
+      <div class="container">
+        <div class="organ-wrap">
+          <div class="organ-list" id="organList" role="tablist"></div>
+          <div class="organ-detail card" id="organDetail" aria-live="polite"></div>
+        </div>
+        <div class="section-head"><h2>ความเชื่อ vs ความจริง</h2></div>
+        <div class="myth-grid" id="mythGrid"></div>
+        <p class="source-note" id="learnSources"></p>
+      </div>
+    </section>
+
+    <!-- ================= 2. LOGIN ================= -->
+    <section class="view" id="view-login">
+      <div class="container auth-wrap">
+        <div class="card auth-card">
+          <h1 class="page-title center" data-anno="[01] หัวข้อหน้า">ยินดีต้อนรับสู่พื้นที่ติดตามสุขภาพและการเลิกบุหรี่ไฟฟ้า</h1>
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-auth-tab="login" type="button">เข้าสู่ระบบ</button>
+            <button class="tab" data-auth-tab="register" type="button">สมัครใช้งาน</button>
+          </div>
+          <form id="authForm" class="form" autocomplete="on">
+            <div data-anno="[02] ช่องกรอกอีเมล / รหัสผ่าน">
+              <label class="field reg-only" hidden>ชื่อที่ใช้แสดง
+                <input type="text" name="name" maxlength="40" placeholder="เช่น น้องฟ้า">
+              </label>
+              <label class="field">อีเมล
+                <input type="email" name="email" required placeholder="you@example.com" autocomplete="email">
+              </label>
+              <label class="field">รหัสผ่าน
+                <input type="password" name="password" required minlength="6" placeholder="อย่างน้อย 6 ตัวอักษร" autocomplete="current-password">
+              </label>
+            </div>
+            <p class="form-error" id="authError" role="alert"></p>
+            <div class="stack" data-anno="[03] ปุ่มเข้าสู่ระบบ / สมัครใช้งาน">
+              <button class="btn btn-primary btn-block" type="submit" id="authSubmit">เข้าสู่ระบบ</button>
+              <div class="divider"><span>หรือ</span></div>
+              <button class="btn btn-ghost btn-block" type="button" id="anonLogin">🕶️ เข้าใช้งานแบบไม่ระบุตัวตน</button>
+            </div>
+          </form>
+          <div class="privacy-note" data-anno="[04] ปุ่มกลับหน้าแรก / หมายเหตุความเป็นส่วนตัว">
+            <p>🔒 <strong>การคุ้มครองข้อมูลส่วนบุคคล:</strong> ข้อมูลทั้งหมด (บัญชี ผลประเมิน แผน และบันทึก) ถูกเก็บไว้ใน
+              <em>เบราว์เซอร์ของอุปกรณ์นี้เท่านั้น</em> ไม่ถูกส่งไปยังเซิร์ฟเวอร์ใด ๆ
+              รหัสผ่านถูกเข้ารหัสแบบแฮชก่อนบันทึก และคุณลบข้อมูลทั้งหมดได้ทุกเมื่อที่หน้าตั้งค่า</p>
+            <a class="btn btn-ghost btn-sm" href="#/home">← กลับหน้าแรก</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. ASSESS ================= -->
+    <section class="view" id="view-assess">
+      <div class="container narrow-head">
+        <h1 class="page-title" data-anno="[01] หัวข้อหน้า">แบบประเมินความเสี่ยงและผลกระทบจากบุหรี่ไฟฟ้าด้วย AI</h1>
+        <p class="muted">ใช้เวลาประมาณ 1 นาที · ผลประเมินเป็นข้อมูลเบื้องต้น ไม่ใช่การวินิจฉัยทางการแพทย์</p>
+      </div>
+      <div class="container two-col">
+        <form class="card form" id="assessForm" data-anno="[02] ช่องกรอกข้อมูลพื้นฐาน">
+          <h3>ข้อมูลพื้นฐาน</h3>
+          <div class="grid-2">
+            <label class="field">อายุ (ปี)
+              <input type="number" name="age" min="10" max="99" required value="20">
+            </label>
+            <label class="field">สูบมานานเท่าไร
+              <select name="duration">
+                <option value="0">น้อยกว่า 6 เดือน</option>
+                <option value="1">6–12 เดือน</option>
+                <option value="2" selected>1–2 ปี</option>
+                <option value="3">มากกว่า 2 ปี</option>
+              </select>
+            </label>
+          </div>
+          <h3>พฤติกรรมการสูบ</h3>
+          <div class="grid-2">
+            <label class="field">ความถี่
+              <select name="freq">
+                <option value="1">นาน ๆ ครั้ง / เฉพาะเวลาสังสรรค์</option>
+                <option value="2">สัปดาห์ละหลายวัน</option>
+                <option value="3" selected>ทุกวัน</option>
+                <option value="5">ทุกวัน และสูบภายใน 30 นาทีหลังตื่นนอน</option>
+              </select>
+            </label>
+            <label class="field">ความเข้มข้นนิโคตินโดยประมาณ
+              <select name="nic">
+                <option value="0">0–3 mg/ml (แทบไม่มีนิโคติน)</option>
+                <option value="1">6–20 mg/ml</option>
+                <option value="2" selected>ซอลต์นิโคติน 20–35 mg/ml</option>
+                <option value="3">ซอลต์นิโคติน 50 mg/ml ขึ้นไป</option>
+                <option value="2">ไม่ทราบ</option>
+              </select>
+            </label>
+            <label class="field">ใช้น้ำยา/พอด ต่อสัปดาห์
+              <input type="number" name="pods" min="0" max="50" step="0.5" value="2">
+            </label>
+            <label class="field">สูบบุหรี่มวนร่วมด้วยไหม
+              <select name="dual">
+                <option value="0">ไม่สูบ</option>
+                <option value="2">สูบด้วย</option>
+              </select>
+            </label>
+          </div>
+          <h3>อาการที่พบในช่วง 2 สัปดาห์ที่ผ่านมา</h3>
+          <div class="check-grid" id="symptomList"></div>
+          <h3 class="danger-text">อาการที่ต้องระวังเป็นพิเศษ</h3>
+          <div class="check-grid" id="redflagList"></div>
+          <button class="btn btn-primary btn-block btn-lg" type="submit">🤖 ให้ AI วิเคราะห์ผล</button>
+        </form>
+
+        <div class="stack" id="assessResult">
+          <div class="card empty-state">
+            <span class="big-ico">🩺</span>
+            <p>กรอกแบบประเมินด้านซ้าย แล้วกด <strong>ให้ AI วิเคราะห์ผล</strong><br>ผลลัพธ์จะแสดงที่นี่</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. PLANNER ================= -->
+    <section class="view" id="view-planner">
+      <div class="container narrow-head">
+        <h1 class="page-title" data-anno="[01] หัวข้อหน้า">สร้างแผนลดและเลิกบุหรี่ไฟฟ้าเฉพาะบุคคล</h1>
+        <p class="muted">ตอบ 4 ข้อ แล้วให้ AI จัดตารางรายวันพร้อมวิธีรับมืออาการอยากนิโคติน</p>
+      </div>
+      <form class="container planner" id="plannerForm">
+        <fieldset class="card step" data-anno="[02] ตัวเลือกที่ 1 เป้าหมาย">
+          <legend><span class="step-no">1</span> เป้าหมายของคุณ</legend>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="goal" value="reduce" checked>
+              <span><b>📉 ลดปริมาณทีละขั้น</b><small>ค่อย ๆ ลดจำนวนครั้งต่อวันจนเหลือศูนย์</small></span></label>
+            <label class="choice"><input type="radio" name="goal" value="quit">
+              <span><b>🎯 เลิกเด็ดขาดตามวันที่กำหนด</b><small>เตรียมตัว แล้วหยุดทันทีในวันที่เลือก</small></span></label>
+          </div>
+          <div class="grid-2">
+            <label class="field">ปัจจุบันสูบประมาณกี่ครั้ง (รอบ) ต่อวัน
+              <input type="number" name="baseline" min="1" max="200" value="15" required>
+            </label>
+            <label class="field quit-only" hidden>วันเลิกเด็ดขาด
+              <input type="date" name="quitDate">
+            </label>
+            <label class="field">ค่าใช้จ่ายเฉลี่ยต่อวัน (บาท)
+              <input type="number" name="dailySpend" min="0" max="5000" value="60">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="card step" data-anno="[03] ตัวเลือกที่ 2 ความเข้มข้นและแรงจูงใจ">
+          <legend><span class="step-no">2</span> ระดับความเข้มข้นและแรงจูงใจ</legend>
+          <div class="choice-grid three">
+            <label class="choice"><input type="radio" name="intensity" value="gentle">
+              <span><b>🌱 ค่อยเป็นค่อยไป</b><small>ลดช้าช่วงแรก เหมาะกับผู้ติดมาก</small></span></label>
+            <label class="choice"><input type="radio" name="intensity" value="standard" checked>
+              <span><b>⚖️ มาตรฐาน</b><small>ลดสม่ำเสมอทุกวัน</small></span></label>
+            <label class="choice"><input type="radio" name="intensity" value="intense">
+              <span><b>🔥 เข้มข้น</b><small>ลดเร็วช่วงแรก ใช้วินัยสูง</small></span></label>
+          </div>
+          <p class="sub-label">แรงจูงใจ (เลือกได้หลายข้อ)</p>
+          <div class="chip-select" id="motivationList"></div>
+        </fieldset>
+
+        <fieldset class="card step" data-anno="[04] ตัวเลือกที่ 3 ระยะเวลา">
+          <legend><span class="step-no">3</span> ระยะเวลาของแผน</legend>
+          <div class="choice-grid three">
+            <label class="choice"><input type="radio" name="days" value="14"><span><b>14 วัน</b><small>เร่งรัด</small></span></label>
+            <label class="choice"><input type="radio" name="days" value="30" checked><span><b>30 วัน</b><small>แนะนำ</small></span></label>
+            <label class="choice"><input type="radio" name="days" value="60"><span><b>60 วัน</b><small>ยืดหยุ่น มั่นคง</small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="card step" data-anno="[05] ตัวเลือกที่ 4 สิ่งกระตุ้นที่พบบ่อย">
+          <legend><span class="step-no">4</span> สิ่งกระตุ้นที่ทำให้อยากสูบ (เลือกได้หลายข้อ)</legend>
+          <div class="chip-select" id="triggerList"></div>
+        </fieldset>
+
+        <div class="planner-submit" data-anno="[06] ปุ่ม ให้ AI สร้างแผน">
+          <p class="form-error" id="plannerError" role="alert"></p>
+          <button class="btn btn-primary btn-lg" type="submit">🤖 ให้ AI สร้างแผน</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ================= 5. PLAN ================= -->
+    <section class="view" id="view-plan">
+      <div class="container" id="planRoot"></div>
+    </section>
+
+    <!-- ================= 7. HUB ================= -->
+    <section class="view" id="view-hub">
+      <div class="container narrow-head">
+        <h1 class="page-title" data-anno="[01] หัวข้อหน้า">คลังความรู้และสื่อประชาสัมพันธ์ (PR &amp; Media Kit)</h1>
+        <p class="muted">ดาวน์โหลดโปสเตอร์ความละเอียดสูง หรือคัดลอกข้อความโพสต์ไปเผยแพร่ต่อได้ทันที</p>
+      </div>
+      <div class="container">
+        <div class="filter-bar" id="hubFilters" role="tablist" data-anno="[02] แถบตัวกรองหมวดหมู่"></div>
+        <div class="media-grid" id="mediaGrid" data-anno="[03] การ์ดสื่อประชาสัมพันธ์"></div>
+
+        <div class="card calc" id="calc" data-anno="[04] เครื่องมือคำนวณผลลัพธ์">
+          <div>
+            <h2>💰 คำนวณเงินออมและวันปลอดบุหรี่ไฟฟ้า</h2>
+            <div class="grid-2">
+              <label class="field">ค่าใช้จ่ายต่อวัน (บาท)<input type="number" id="calcSpend" min="0" value="60"></label>
+              <label class="field">วันที่เริ่มเลิก<input type="date" id="calcStart"></label>
+            </div>
+          </div>
+          <div class="calc-out" id="calcOut"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 8. PROFILE ================= -->
+    <section class="view" id="view-profile">
+      <div class="container" id="profileRoot"></div>
+    </section>
+
+    <!-- ================= HELP ================= -->
+    <section class="view" id="view-help">
+      <div class="container narrow-head">
+        <h1 class="page-title">ติดต่อ / ขอความช่วยเหลือ</h1>
+        <p class="muted">ไม่ต้องเลิกคนเดียว มีผู้เชี่ยวชาญพร้อมช่วยฟรี</p>
+      </div>
+      <div class="container">
+        <div class="hotline-grid">
+          <a class="hotline" href="tel:1600"><span class="hl-num">1600</span><span>สายด่วนเลิกบุหรี่ (ศูนย์บริการเลิกยาสูบทางโทรศัพท์แห่งชาติ) โทรฟรี</span></a>
+          <a class="hotline" href="tel:1323"><span class="hl-num">1323</span><span>สายด่วนสุขภาพจิต กรมสุขภาพจิต — เมื่อเครียดหรือกังวลมาก</span></a>
+          <a class="hotline danger" href="tel:1669"><span class="hl-num">1669</span><span>เจ็บป่วยฉุกเฉิน — หายใจลำบาก เจ็บหน้าอก ไอเป็นเลือด</span></a>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <h2>🏥 เมื่อไรควรไปพบแพทย์</h2>
+            <ul class="ticks">
+              <li>หายใจหอบเหนื่อยแม้ขณะนั่งพัก หรือเจ็บแน่นหน้าอก</li>
+              <li>ไอเป็นเลือด หรือไอเรื้อรังเกิน 3 สัปดาห์</li>
+              <li>มีไข้ร่วมกับหายใจลำบากหลังใช้บุหรี่ไฟฟ้า</li>
+              <li>ใจสั่น เวียนศีรษะ หรือหน้ามืดบ่อย</li>
+            </ul>
+            <p class="muted">สามารถขอรับบริการ “คลินิกฟ้าใส” (คลินิกเลิกบุหรี่) ได้ที่โรงพยาบาลรัฐใกล้บ้าน หรือสอบถามที่ 1600</p>
+          </div>
+          <form class="card form" id="contactForm">
+            <h2>✉️ ฝากข้อความถึงทีมแคมเปญ</h2>
+            <label class="field">ชื่อ (ไม่บังคับ)<input type="text" name="name" maxlength="60"></label>
+            <label class="field">หัวข้อ
+              <select name="topic"><option>ขอสื่อไปเผยแพร่ในโรงเรียน/องค์กร</option><option>ขอคำแนะนำการเลิก</option><option>แจ้งข้อมูลผิดพลาด</option><option>อื่น ๆ</option></select>
+            </label>
+            <label class="field">ข้อความ<textarea name="msg" rows="4" required maxlength="1000"></textarea></label>
+            <button class="btn btn-primary" type="submit">เปิดอีเมลเพื่อส่งข้อความ</button>
+            <p class="muted small">ระบบจะเปิดแอปอีเมลของคุณพร้อมข้อความที่กรอก</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 9. SETTINGS ================= -->
+    <section class="view" id="view-settings">
+      <div class="container narrow-head">
+        <h1 class="page-title">ตั้งค่า</h1>
+      </div>
+      <div class="container settings">
+        <div class="card setting-row" data-anno="[01] โหมดการแสดงผล">
+          <div><h3>🌗 โหมดการแสดงผล</h3><p class="muted">สลับธีมมืด/สว่าง</p></div>
+          <div class="seg" id="themeSeg">
+            <button type="button" data-theme-set="dark">มืด</button>
+            <button type="button" data-theme-set="light">สว่าง</button>
+          </div>
+        </div>
+        <div class="card setting-row" data-anno="[02] เลือกภาษา">
+          <div><h3>🌐 ภาษา</h3><p class="muted">ภาษาของเมนูและปุ่มหลัก</p></div>
+          <div class="seg" id="langSeg">
+            <button type="button" data-lang-set="th">ไทย</button>
+            <button type="button" data-lang-set="en">English</button>
+          </div>
+        </div>
+        <div class="card setting-row" data-anno="[03] การแจ้งเตือนรายวัน">
+          <div><h3>🔔 การแจ้งเตือนรายวัน</h3><p class="muted">เตือนให้เช็กอินแผนเมื่อเปิดเว็บและยังไม่ได้เช็กอินวันนี้</p></div>
+          <div class="row-gap">
+            <input type="time" id="notifyTime" value="20:00" aria-label="เวลาแจ้งเตือน">
+            <label class="switch"><input type="checkbox" id="notifyToggle"><span></span></label>
+          </div>
+        </div>
+        <div class="card setting-row" data-anno="[04] คำอธิบายส่วนประกอบ">
+          <div><h3>ⓘ แสดงคำอธิบายส่วนประกอบ</h3><p class="muted">แสดงป้ายหมายเลข [01] [02] … กำกับแต่ละส่วนของหน้า</p></div>
+          <label class="switch"><input type="checkbox" id="annoSwitch"><span></span></label>
+        </div>
+        <div class="card setting-row" data-anno="[05] จัดการ/ลบข้อมูลส่วนตัว">
+          <div><h3>🗂️ จัดการข้อมูลส่วนตัว</h3><p class="muted">ข้อมูลอยู่บนอุปกรณ์นี้เท่านั้น ส่งออกเป็นไฟล์หรือลบทิ้งได้</p></div>
+          <div class="row-gap wrap">
+            <button class="btn btn-ghost btn-sm" type="button" id="exportData">⬇️ ส่งออกข้อมูล</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="logoutBtn">ออกจากระบบ</button>
+            <button class="btn btn-danger btn-sm" type="button" id="deleteData">🗑️ ลบข้อมูลทั้งหมด</button>
+          </div>
+        </div>
+        <div class="card setting-row" data-anno="[06] ผู้ช่วย AI">
+          <div><h3>🤖 ผู้ช่วย AI</h3><p class="muted">เปิดหน้าต่างแชตถาม-ตอบเรื่องบุหรี่ไฟฟ้า</p></div>
+          <button class="btn btn-primary btn-sm" type="button" data-open-chat>เปิดแชต</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>NOVAI</strong> — Website Public Relations Media Campaign E-Cigarette AI-Powered<br>
+        <span class="muted small">เนื้อหาเพื่อการรณรงค์และให้ความรู้ ไม่ใช่คำวินิจฉัยทางการแพทย์ · สายด่วนเลิกบุหรี่ 1600</span>
+      </div>
+      <div class="footer-links">
+        <a href="#/learn">รู้ทันพิษภัย</a><a href="#/hub">คลังสื่อ</a><a href="#/help">ขอความช่วยเหลือ</a><a href="#/settings">ตั้งค่า</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= 7. FLOATING CHATBOT ================= -->
+  <button class="chat-fab" id="chatFab" type="button" aria-label="เปิดแชตบอต AI" data-anno="[07] ปุ่มลอยแชตบอต AI">
+    <span class="fab-ico">💬</span><span class="fab-label">ถาม AI</span>
+  </button>
+  <aside class="chat" id="chat" aria-label="แชตบอต AI" hidden>
+    <header class="chat-head">
+      <div class="chat-id"><img src="assets/logo.svg" alt="" width="32" height="32"><div><strong>NOVAI Assistant</strong><small>ตอบเรื่องบุหรี่ไฟฟ้า · การเลิก · อาการ</small></div></div>
+      <button class="icon-btn" id="chatClose" type="button" aria-label="ปิดแชต">✕</button>
+    </header>
+    <div class="chat-body" id="chatBody" aria-live="polite"></div>
+    <div class="chat-quick" id="chatQuick"></div>
+    <form class="chat-input" id="chatForm">
+      <input type="text" id="chatText" placeholder="พิมพ์คำถาม เช่น บุหรี่ไฟฟ้าอันตรายกว่าบุหรี่มวนไหม" autocomplete="off" maxlength="300">
+      <button class="btn btn-primary" type="submit" aria-label="ส่ง">➤</button>
+    </form>
+  </aside>
+
+  <!-- ================= 6. CRAVING MODE ================= -->
+  <div class="craving" id="craving" role="dialog" aria-modal="true" aria-labelledby="cravingTitle" hidden>
+    <div class="craving-inner">
+      <button class="btn btn-ghost craving-exit" id="cravingExit" type="button" data-anno="[01] ปุ่มออกจากโหมด">✕ ออกจากโหมด / กลับหน้าหลัก</button>
+      <div class="craving-head" data-anno="[02] หัวข้อและคำแนะนำสั้น ๆ">
+        <h2 id="cravingTitle">หายใจลึก ๆ ช้า ๆ</h2>
+        <p>อาการอยากนิโคตินมักจะลดลงเองภายใน 2–3 นาที เราจะผ่านมันไปด้วยกัน</p>
+      </div>
+      <div class="breath-zone" data-anno="[03] ตัวจับเวลา / จังหวะหายใจ">
+        <div class="breath-circle" id="breathCircle"><span id="breathText">พร้อม</span><small id="breathCount"></small></div>
+        <div class="breath-controls">
+          <div class="seg" id="patternSeg">
+            <button type="button" data-pattern="box" class="active">Box 4-4-4-4</button>
+            <button type="button" data-pattern="478">4-7-8</button>
+          </div>
+          <div class="timer" id="cravingTimer">03:00</div>
+          <button class="btn btn-primary" id="breathStart" type="button">▶ เริ่ม</button>
+        </div>
+      </div>
+      <div class="craving-support" data-anno="[04] ข้อความให้กำลังใจและทางเลือกทดแทน">
+        <p class="cheer" id="cheerText">ทุกครั้งที่คุณผ่านช่วงอยากได้ สมองจะเรียนรู้ว่ามันไม่จำเป็นต้องพึ่งนิโคติน</p>
+        <div class="alt-grid">
+          <span>🧊 ดื่มน้ำเย็นช้า ๆ</span><span>🚶 ลุกเดินเปลี่ยนบรรยากาศ 5 นาที</span>
+          <span>🍬 เคี้ยวหมากฝรั่ง/ผลไม้</span><span>✋ บีบลูกบอลหรือทำอะไรกับมือ</span>
+        </div>
+        <div class="row-gap wrap center">
+          <button class="btn btn-accent" id="cravingWin" type="button">✅ ผ่านช่วงอยากได้แล้ว!</button>
+          <button class="btn btn-ghost" id="cravingChat" type="button">💬 ทักคุยกับ AI</button>
+          <a class="btn btn-ghost" href="tel:1600">📞 โทร 1600</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
