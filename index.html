@@ -4,21 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NOVAI — สื่อประชาสัมพันธ์บุหรี่ไฟฟ้าด้วย AI</title>
-  <meta name="description" content="Website Public Relations Media Campaign E-Cigarette AI-Powered — รู้ทันพิษภัย ประเมินความเสี่ยง วางแผนเลิกบุหรี่ไฟฟ้าด้วย AI และคลังสื่อประชาสัมพันธ์">
+  <meta name="description" content="แคมเปญ ควันหวาน แต่พิษไม่หวาน — รู้ทันพิษภัยบุหรี่ไฟฟ้า ประเมินความเสี่ยง วางแผนเลิกด้วย AI และคลังสื่อประชาสัมพันธ์พร้อมสตูดิโอภาพเคลื่อนไหว">
+  <meta property="og:title" content="NOVAI — ควันหวาน แต่พิษไม่หวาน">
+  <meta property="og:description" content="แคมเปญรณรงค์บุหรี่ไฟฟ้าด้วย AI · ประเมินความเสี่ยง · แผนเลิกเฉพาะบุคคล · สื่อ PR พร้อมใช้">
+  <meta name="theme-color" content="#070b18">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- ================= HEADER ================= -->
-  <header class="topbar">
+  <header class="topbar" id="topbar">
     <div class="container topbar-inner">
       <a href="#/home" class="brand" data-anno="[01] โลโก้และชื่อเว็บไซต์">
-        <img src="assets/logo.svg" alt="" width="40" height="40">
+        <img src="assets/logo.svg" alt="" width="42" height="42">
         <span class="brand-text">
           <strong>NOVAI</strong>
           <small data-i18n="brandSub">สื่อประชาสัมพันธ์บุหรี่ไฟฟ้าด้วย AI</small>
@@ -36,14 +40,14 @@
 
       <div class="topbar-actions">
         <button class="btn btn-craving" id="openCraving" type="button" title="โหมดรับมืออาการอยาก">
-          <span aria-hidden="true">🫁</span><span class="hide-sm" data-i18n="cravingBtn">อยากสูบตอนนี้</span>
+          <svg class="i"><use href="#i-wind"/></svg><span class="lbl" data-i18n="cravingBtn">อยากสูบตอนนี้</span>
         </button>
-        <button class="icon-btn" id="annoToggle" type="button" title="แสดง/ซ่อนคำอธิบายส่วนประกอบ" aria-pressed="false">ⓘ</button>
-        <a class="icon-btn" href="#/settings" title="ตั้งค่า" aria-label="ตั้งค่า">⚙</a>
+        <button class="icon-btn" id="annoToggle" type="button" title="แสดง/ซ่อนคำอธิบายส่วนประกอบ" aria-label="คำอธิบายส่วนประกอบ" aria-pressed="false"><svg class="i"><use href="#i-info"/></svg></button>
+        <a class="icon-btn" href="#/settings" title="ตั้งค่า" aria-label="ตั้งค่า"><svg class="i"><use href="#i-sliders"/></svg></a>
         <a class="user-chip" href="#/login" id="userChip">
-          <span class="avatar" id="userAvatar">?</span><span class="hide-sm" id="userName">เข้าสู่ระบบ</span>
+          <span class="avatar" id="userAvatar"><svg class="i"><use href="#i-user"/></svg></span><span class="lbl" id="userName">เข้าสู่ระบบ</span>
         </a>
-        <button class="icon-btn hamburger" id="hamburger" type="button" aria-label="เมนู" aria-expanded="false">☰</button>
+        <button class="icon-btn hamburger" id="hamburger" type="button" aria-label="เมนู" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
       </div>
     </div>
   </header>
@@ -52,58 +56,175 @@
 
     <!-- ================= 1. HOME ================= -->
     <section class="view" id="view-home">
-      <div class="hero">
+      <div class="hero" id="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
         <canvas id="smoke" aria-hidden="true"></canvas>
         <div class="container hero-inner">
           <div class="hero-copy" data-anno="[03] หัวข้อหลักและคำโปรย">
-            <span class="pill">🛡️ แคมเปญรณรงค์ · ขับเคลื่อนด้วย AI</span>
-            <h1>ควันหวาน… <span class="grad">แต่พิษไม่หวาน</span></h1>
+            <span class="eyebrow"><span class="dot"></span>แคมเปญรณรงค์ 2569 · ขับเคลื่อนด้วย AI</span>
+            <h1 class="hero-title">
+              <span class="line">ควันหวาน</span>
+              <span class="line grad">แต่พิษไม่หวาน</span>
+            </h1>
             <p class="lead">สื่อสารประเด็นสำคัญเรื่องบุหรี่ไฟฟ้าอย่างตรงไปตรงมา ประเมินความเสี่ยงของตัวเอง
-              วางแผนดูแลปอด และเลิกได้สำเร็จด้วยผู้ช่วย AI ที่ออกแบบแผนเฉพาะคุณ</p>
+              วางแผนดูแลปอด และเลิกให้สำเร็จด้วยผู้ช่วย AI ที่ออกแบบแผนเฉพาะคุณ</p>
             <div class="hero-cta" data-anno="[04] ปุ่มเริ่มใช้งานหลัก">
-              <a class="btn btn-primary btn-lg" href="#/assess">ประเมินความเสี่ยง</a>
-              <a class="btn btn-accent btn-lg" href="#/planner">เริ่มแผนเลิกด้วย AI</a>
-              <a class="btn btn-ghost btn-lg" href="#/hub">ดูสื่อประชาสัมพันธ์ →</a>
+              <a class="btn btn-primary btn-xl magnetic" href="#/assess"><svg class="i"><use href="#i-stethoscope"/></svg>ประเมินความเสี่ยง<svg class="i arrow"><use href="#i-arrowRight"/></svg></a>
+              <a class="btn btn-accent btn-xl magnetic" href="#/planner"><svg class="i"><use href="#i-compass"/></svg>เริ่มแผนเลิกด้วย AI</a>
+              <a class="btn btn-outline btn-xl" href="#/hub"><svg class="i"><use href="#i-megaphone"/></svg>ดูสื่อประชาสัมพันธ์</a>
             </div>
+            <ul class="trust">
+              <li><svg class="i"><use href="#i-phone"/></svg>สายด่วน 1600 โทรฟรี</li>
+              <li><svg class="i"><use href="#i-lock"/></svg>ข้อมูลอยู่ในเครื่องคุณเท่านั้น</li>
+              <li><svg class="i"><use href="#i-sparkles"/></svg>แผนเฉพาะบุคคลด้วย AI</li>
+            </ul>
           </div>
-          <div class="hero-visual" aria-hidden="true">
-            <div class="lung-orb">
-              <img src="assets/logo.svg" alt="">
-            </div>
+
+          <!-- animated hero illustration -->
+          <div class="hero-art" aria-hidden="true">
+            <svg class="hero-svg" viewBox="0 0 480 480">
+              <defs>
+                <linearGradient id="hLung" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ee6c5"/><stop offset="1" stop-color="#7c5cff"/></linearGradient>
+                <linearGradient id="hLung2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ee6c5"/><stop offset="1" stop-color="#7c5cff"/></linearGradient>
+                <radialGradient id="hGlow"><stop offset="0" stop-color="#2ee6c5" stop-opacity=".35"/><stop offset="1" stop-color="#2ee6c5" stop-opacity="0"/></radialGradient>
+              </defs>
+              <circle cx="240" cy="250" r="220" fill="url(#hGlow)"/>
+              <g class="ring r1"><circle cx="240" cy="250" r="200" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-dasharray="4 10"/></g>
+              <g class="ring r2"><circle cx="240" cy="250" r="160" fill="none" stroke="#2ee6c5" stroke-opacity=".22" stroke-dasharray="60 20 4 20"/></g>
+              <g class="breathe">
+                <rect x="231" y="70" width="18" height="100" rx="9" fill="url(#hLung)"/>
+                <path d="M226 150C190 128 128 150 106 230C88 300 100 362 152 374C196 384 220 354 224 310Z" fill="url(#hLung)"/>
+                <path d="M254 150C290 128 352 150 374 230C392 300 380 362 328 374C284 384 260 354 256 310Z" fill="url(#hLung2)"/>
+                <path d="M240 165L208 200L196 240M240 165L272 200L284 240M208 200L176 214M272 200L304 214M196 240L170 262M284 240L310 262M196 240L204 280M284 240L276 280" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+                <g fill="#fff" fill-opacity=".18">
+                  <circle cx="150" cy="300" r="14"/><circle cx="178" cy="330" r="10"/><circle cx="140" cy="250" r="9"/><circle cx="330" cy="300" r="14"/><circle cx="302" cy="330" r="10"/><circle cx="340" cy="250" r="9"/>
+                </g>
+              </g>
+              <g class="toxins">
+                <circle class="tx t1" cx="120" cy="470" r="7"/><circle class="tx t2" cx="200" cy="470" r="5"/><circle class="tx t3" cx="280" cy="470" r="8"/><circle class="tx t4" cx="360" cy="470" r="6"/><circle class="tx t5" cx="160" cy="470" r="4"/><circle class="tx t6" cx="320" cy="470" r="5"/>
+              </g>
+              <g class="sparks" fill="#2ee6c5">
+                <path class="sp s1" d="M70 120l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+                <path class="sp s2" d="M410 150l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+                <path class="sp s3" d="M400 380l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+              </g>
+            </svg>
+            <div class="float-chip c1"><svg class="i"><use href="#i-ban"/></svg>นิโคติน</div>
+            <div class="float-chip c2"><svg class="i"><use href="#i-ban"/></svg>โลหะหนัก</div>
+            <div class="float-chip c3"><svg class="i"><use href="#i-ban"/></svg>ฟอร์มาลดีไฮด์</div>
+            <div class="float-chip good c4"><svg class="i"><use href="#i-checkCircle"/></svg>หายใจเต็มปอด</div>
           </div>
         </div>
       </div>
+
+      <div class="ticker" aria-label="สโลแกนแคมเปญ"><div class="ticker-track" id="ticker"></div></div>
 
       <div class="container">
         <div class="stats" id="homeStats" data-anno="[05] การ์ดสรุปข้อเท็จจริงสำคัญ"></div>
 
-        <div class="section-head">
-          <h2>แคมเปญและสื่อล่าสุด</h2>
-          <a href="#/hub" class="link">ดูทั้งหมด →</a>
+        <!-- Campaign PR block -->
+        <section class="campaign" data-reveal>
+          <div class="campaign-head">
+            <span class="kicker"><svg class="i"><use href="#i-megaphone"/></svg>เกี่ยวกับแคมเปญ</span>
+            <h2 class="section-title">“ควันหวาน แต่พิษไม่หวาน”</h2>
+            <p class="muted" id="campaignObjective"></p>
+            <div class="campaign-meta">
+              <div><small>กลุ่มเป้าหมาย</small><span id="campaignAudience"></span></div>
+              <div><small>แฮชแท็กหลัก</small><button class="tag-btn" type="button" id="copyHashtag"><span id="campaignHashtag"></span><svg class="i"><use href="#i-copy"/></svg></button></div>
+            </div>
+          </div>
+          <div class="message-grid" id="campaignMessages"></div>
+        </section>
+
+        <!-- Interactive lungs recovery -->
+        <section class="recovery card" data-reveal>
+          <div class="recovery-art">
+            <svg viewBox="0 0 400 360" class="rec-svg" id="recSvg" aria-hidden="true">
+              <defs>
+                <radialGradient id="recGlow"><stop offset="0" stop-color="var(--lung-glow)" stop-opacity=".5"/><stop offset="1" stop-color="var(--lung-glow)" stop-opacity="0"/></radialGradient>
+              </defs>
+              <circle cx="200" cy="200" r="170" fill="url(#recGlow)"/>
+              <g class="breathe slow">
+                <rect x="192" y="20" width="16" height="90" rx="8" style="fill:var(--lung)"/>
+                <path d="M187 95C155 76 100 96 80 168C64 230 74 288 122 300C162 310 183 283 186 244Z" style="fill:var(--lung)"/>
+                <path d="M213 95C245 76 300 96 320 168C336 230 326 288 278 300C238 310 217 283 214 244Z" style="fill:var(--lung)"/>
+                <path d="M200 108L172 140L162 176M200 108L228 140L238 176M172 140L144 152M228 140L256 152M162 176L140 196M238 176L260 196" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+                <g class="tar" style="opacity:var(--tar)" fill="#2b2118">
+                  <circle cx="120" cy="200" r="11"/><circle cx="104" cy="240" r="8"/><circle cx="140" cy="262" r="12"/><circle cx="150" cy="172" r="7"/><circle cx="128" cy="150" r="6"/><circle cx="165" cy="230" r="6"/>
+                  <circle cx="280" cy="200" r="11"/><circle cx="296" cy="240" r="8"/><circle cx="260" cy="262" r="12"/><circle cx="250" cy="172" r="7"/><circle cx="272" cy="150" r="6"/><circle cx="235" cy="230" r="6"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="recovery-copy">
+            <span class="kicker"><svg class="i"><use href="#i-sparkles"/></svg>ลองเลื่อนดู</span>
+            <h2 class="section-title">ปอดของคุณ หลังเลิก <span class="grad" id="recDays">วันนี้</span></h2>
+            <input type="range" id="recRange" min="0" max="7" step="1" value="0" aria-label="ระยะเวลาหลังเลิก">
+            <div class="rec-scale" id="recScale"></div>
+            <div class="rec-card"><h3 id="recTitle"></h3><p id="recText"></p></div>
+            <a class="btn btn-primary" href="#/planner"><svg class="i"><use href="#i-compass"/></svg>เริ่มนับวันแรกของคุณ<svg class="i arrow"><use href="#i-arrowRight"/></svg></a>
+          </div>
+        </section>
+
+        <div class="section-head" data-reveal>
+          <div><span class="kicker"><svg class="i"><use href="#i-image"/></svg>สื่อที่กำลังเผยแพร่</span><h2 class="section-title">แคมเปญและสื่อล่าสุด</h2></div>
+          <a href="#/hub" class="btn btn-outline btn-sm">ดูทั้งหมด<svg class="i arrow"><use href="#i-arrowRight"/></svg></a>
         </div>
         <div class="news-strip" id="newsStrip" data-anno="[06] แถบข่าว/แคมเปญล่าสุด"></div>
 
-        <div class="feature-grid">
-          <a class="feature" href="#/assess"><span class="f-ico">🩺</span><h3>ประเมินความเสี่ยง</h3><p>ตอบคำถามสั้น ๆ แล้ว AI จะสรุประดับความเสี่ยงและอาการที่ต้องระวัง</p></a>
-          <a class="feature" href="#/planner"><span class="f-ico">🧭</span><h3>แผนเลิกเฉพาะบุคคล</h3><p>ตารางรายวัน 14 / 30 / 60 วัน พร้อมวิธีรับมือสิ่งกระตุ้นของคุณ</p></a>
-          <button class="feature" type="button" data-open-craving><span class="f-ico">🫁</span><h3>โหมดรับมืออาการอยาก</h3><p>ฝึกหายใจตามจังหวะ 2–3 นาที เพื่อผ่านช่วงอยากนิโคติน</p></button>
-          <a class="feature" href="#/profile"><span class="f-ico">📈</span><h3>ติดตามความคืบหน้า</h3><p>ดูวันที่งดได้ เงินที่เก็บได้ และบันทึกอารมณ์/อาการย้อนหลัง</p></a>
+        <!-- Share band -->
+        <section class="share-band" data-reveal>
+          <div>
+            <h2>ร่วมส่งต่อแคมเปญ</h2>
+            <p>แชร์ให้เพื่อนที่คุณห่วงใย หรือดาวน์โหลดสื่อไปติดที่โรงเรียนและที่ทำงาน</p>
+          </div>
+          <div class="share-actions" id="shareActions">
+            <button class="btn btn-light" type="button" data-share="native"><svg class="i"><use href="#i-share"/></svg>แชร์</button>
+            <a class="btn btn-light" target="_blank" rel="noopener" data-share="facebook" href="#">Facebook</a>
+            <a class="btn btn-light" target="_blank" rel="noopener" data-share="line" href="#">LINE</a>
+            <a class="btn btn-light" target="_blank" rel="noopener" data-share="x" href="#">X</a>
+            <button class="btn btn-light" type="button" data-share="copy"><svg class="i"><use href="#i-link"/></svg>คัดลอกลิงก์</button>
+          </div>
+        </section>
+
+        <div class="section-head" data-reveal>
+          <div><span class="kicker"><svg class="i"><use href="#i-zap"/></svg>เครื่องมือ</span><h2 class="section-title">ทุกอย่างที่ช่วยให้คุณเลิกได้</h2></div>
         </div>
+        <div class="feature-grid">
+          <a class="feature tilt" href="#/assess" data-reveal><span class="f-ico"><svg class="i"><use href="#i-stethoscope"/></svg></span><h3>ประเมินความเสี่ยง</h3><p>ตอบคำถามสั้น ๆ แล้ว AI จะสรุประดับความเสี่ยงและอาการที่ต้องระวัง</p><span class="f-go">เริ่มประเมิน<svg class="i"><use href="#i-arrowRight"/></svg></span></a>
+          <a class="feature tilt" href="#/planner" data-reveal><span class="f-ico"><svg class="i"><use href="#i-compass"/></svg></span><h3>แผนเลิกเฉพาะบุคคล</h3><p>ตารางรายวัน 14 / 30 / 60 วัน พร้อมวิธีรับมือสิ่งกระตุ้นของคุณ</p><span class="f-go">สร้างแผน<svg class="i"><use href="#i-arrowRight"/></svg></span></a>
+          <button class="feature tilt" type="button" data-open-craving data-reveal><span class="f-ico"><svg class="i"><use href="#i-wind"/></svg></span><h3>โหมดรับมืออาการอยาก</h3><p>ฝึกหายใจตามจังหวะ 2–3 นาที เพื่อผ่านช่วงอยากนิโคติน</p><span class="f-go">ฝึกหายใจ<svg class="i"><use href="#i-arrowRight"/></svg></span></button>
+          <a class="feature tilt" href="#/hub?studio=1" data-reveal><span class="f-ico"><svg class="i"><use href="#i-video"/></svg></span><h3>สตูดิโอภาพเคลื่อนไหว</h3><p>แก้ข้อความโปสเตอร์ แล้วดาวน์โหลดเป็นวิดีโอสั้นสำหรับโซเชียล</p><span class="f-go">สร้างสื่อ<svg class="i"><use href="#i-arrowRight"/></svg></span></a>
+        </div>
+
+        <section class="cta-band" data-reveal>
+          <div class="cta-ico"><svg class="i"><use href="#i-phone"/></svg></div>
+          <div><h2>อยากเลิก แต่ไม่รู้จะเริ่มตรงไหน?</h2><p>คุยกับผู้เชี่ยวชาญฟรีที่สายด่วน 1600 หรือเริ่มแผนกับ AI ได้ทันที</p></div>
+          <div class="row-gap wrap">
+            <a class="btn btn-light btn-lg" href="tel:1600"><svg class="i"><use href="#i-phone"/></svg>โทร 1600</a>
+            <a class="btn btn-dark btn-lg" href="#/planner">เริ่มแผนกับ AI<svg class="i arrow"><use href="#i-arrowRight"/></svg></a>
+          </div>
+        </section>
       </div>
     </section>
 
-    <!-- ================= LEARN (รู้ทันพิษภัย) ================= -->
+    <!-- ================= LEARN ================= -->
     <section class="view" id="view-learn">
-      <div class="container narrow-head">
-        <h1 class="page-title">รู้ทันพิษภัยบุหรี่ไฟฟ้า</h1>
-        <p class="muted">แตะที่อวัยวะเพื่อดูผลกระทบ และพลิกการ์ดเพื่อดูความเชื่อผิด ๆ ที่พบบ่อย</p>
+      <div class="page-hero">
+        <div class="container page-hero-inner">
+          <div>
+            <span class="kicker"><svg class="i"><use href="#i-book"/></svg>ความรู้</span>
+            <h1 class="page-title">รู้ทันพิษภัยบุหรี่ไฟฟ้า</h1>
+            <p class="muted">เลือกอวัยวะเพื่อดูผลกระทบ และพลิกการ์ดเพื่อดูความเชื่อผิด ๆ ที่พบบ่อย</p>
+          </div>
+        </div>
       </div>
       <div class="container">
         <div class="organ-wrap">
           <div class="organ-list" id="organList" role="tablist"></div>
           <div class="organ-detail card" id="organDetail" aria-live="polite"></div>
         </div>
-        <div class="section-head"><h2>ความเชื่อ vs ความจริง</h2></div>
+        <div class="section-head"><div><span class="kicker"><svg class="i"><use href="#i-refresh"/></svg>แตะเพื่อพลิก</span><h2 class="section-title">ความเชื่อ vs ความจริง</h2></div></div>
         <div class="myth-grid" id="mythGrid"></div>
         <p class="source-note" id="learnSources"></p>
       </div>
@@ -112,8 +233,22 @@
     <!-- ================= 2. LOGIN ================= -->
     <section class="view" id="view-login">
       <div class="container auth-wrap">
+        <div class="auth-art" aria-hidden="true">
+          <svg viewBox="0 0 320 320" class="illus">
+            <defs><linearGradient id="shG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ee6c5"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs>
+            <g class="ring r1"><circle cx="160" cy="160" r="140" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-dasharray="3 9"/></g>
+            <g class="orbit"><circle cx="160" cy="20" r="7" fill="#2ee6c5"/><circle cx="300" cy="160" r="5" fill="#7c5cff"/><circle cx="40" cy="230" r="6" fill="#ff6b8b"/></g>
+            <g class="float">
+              <path d="M160 60l80 30v60c0 46-34 84-80 94-46-10-80-48-80-94V90z" fill="url(#shG)"/>
+              <rect x="128" y="150" width="64" height="52" rx="10" fill="#0b1124"/>
+              <path d="M140 150v-14a20 20 0 0 1 40 0v14" fill="none" stroke="#0b1124" stroke-width="10"/>
+              <circle cx="160" cy="174" r="7" fill="#2ee6c5"/><rect x="157" y="176" width="6" height="14" rx="3" fill="#2ee6c5"/>
+            </g>
+          </svg>
+          <p>พื้นที่ส่วนตัวของคุณ<br><span class="muted">ติดตามสุขภาพและความคืบหน้าอย่างปลอดภัย</span></p>
+        </div>
         <div class="card auth-card">
-          <h1 class="page-title center" data-anno="[01] หัวข้อหน้า">ยินดีต้อนรับสู่พื้นที่ติดตามสุขภาพและการเลิกบุหรี่ไฟฟ้า</h1>
+          <h1 class="page-title" data-anno="[01] หัวข้อหน้า">ยินดีต้อนรับสู่พื้นที่ติดตามสุขภาพและการเลิกบุหรี่ไฟฟ้า</h1>
           <div class="tabs" role="tablist">
             <button class="tab active" data-auth-tab="login" type="button">เข้าสู่ระบบ</button>
             <button class="tab" data-auth-tab="register" type="button">สมัครใช้งาน</button>
@@ -121,27 +256,27 @@
           <form id="authForm" class="form" autocomplete="on">
             <div data-anno="[02] ช่องกรอกอีเมล / รหัสผ่าน">
               <label class="field reg-only" hidden>ชื่อที่ใช้แสดง
-                <input type="text" name="name" maxlength="40" placeholder="เช่น น้องฟ้า">
+                <input type="text" name="name" maxlength="40" placeholder="เช่น ฟ้า">
               </label>
               <label class="field">อีเมล
-                <input type="email" name="email" required placeholder="you@example.com" autocomplete="email">
+                <span class="input-ico"><svg class="i"><use href="#i-mail"/></svg><input type="email" name="email" required placeholder="you@example.com" autocomplete="email"></span>
               </label>
               <label class="field">รหัสผ่าน
-                <input type="password" name="password" required minlength="6" placeholder="อย่างน้อย 6 ตัวอักษร" autocomplete="current-password">
+                <span class="input-ico"><svg class="i"><use href="#i-lock"/></svg><input type="password" name="password" required minlength="6" placeholder="อย่างน้อย 6 ตัวอักษร" autocomplete="current-password"></span>
               </label>
             </div>
             <p class="form-error" id="authError" role="alert"></p>
             <div class="stack" data-anno="[03] ปุ่มเข้าสู่ระบบ / สมัครใช้งาน">
-              <button class="btn btn-primary btn-block" type="submit" id="authSubmit">เข้าสู่ระบบ</button>
+              <button class="btn btn-primary btn-lg btn-block" type="submit" id="authSubmit">เข้าสู่ระบบ</button>
               <div class="divider"><span>หรือ</span></div>
-              <button class="btn btn-ghost btn-block" type="button" id="anonLogin">🕶️ เข้าใช้งานแบบไม่ระบุตัวตน</button>
+              <button class="btn btn-outline btn-lg btn-block" type="button" id="anonLogin"><svg class="i"><use href="#i-eyeOff"/></svg>เข้าใช้งานแบบไม่ระบุตัวตน</button>
             </div>
           </form>
           <div class="privacy-note" data-anno="[04] ปุ่มกลับหน้าแรก / หมายเหตุความเป็นส่วนตัว">
-            <p>🔒 <strong>การคุ้มครองข้อมูลส่วนบุคคล:</strong> ข้อมูลทั้งหมด (บัญชี ผลประเมิน แผน และบันทึก) ถูกเก็บไว้ใน
+            <p><svg class="i"><use href="#i-shield"/></svg> <strong>การคุ้มครองข้อมูลส่วนบุคคล:</strong> ข้อมูลทั้งหมด (บัญชี ผลประเมิน แผน และบันทึก) ถูกเก็บไว้ใน
               <em>เบราว์เซอร์ของอุปกรณ์นี้เท่านั้น</em> ไม่ถูกส่งไปยังเซิร์ฟเวอร์ใด ๆ
-              รหัสผ่านถูกเข้ารหัสแบบแฮชก่อนบันทึก และคุณลบข้อมูลทั้งหมดได้ทุกเมื่อที่หน้าตั้งค่า</p>
-            <a class="btn btn-ghost btn-sm" href="#/home">← กลับหน้าแรก</a>
+              รหัสผ่านถูกแฮชก่อนบันทึก และคุณลบข้อมูลทั้งหมดได้ทุกเมื่อที่หน้าตั้งค่า</p>
+            <a class="btn btn-outline btn-sm" href="#/home"><svg class="i"><use href="#i-arrowLeft"/></svg>กลับหน้าแรก</a>
           </div>
         </div>
       </div>
@@ -149,13 +284,29 @@
 
     <!-- ================= 3. ASSESS ================= -->
     <section class="view" id="view-assess">
-      <div class="container narrow-head">
-        <h1 class="page-title" data-anno="[01] หัวข้อหน้า">แบบประเมินความเสี่ยงและผลกระทบจากบุหรี่ไฟฟ้าด้วย AI</h1>
-        <p class="muted">ใช้เวลาประมาณ 1 นาที · ผลประเมินเป็นข้อมูลเบื้องต้น ไม่ใช่การวินิจฉัยทางการแพทย์</p>
+      <div class="page-hero">
+        <div class="container page-hero-inner">
+          <div>
+            <span class="kicker"><svg class="i"><use href="#i-stethoscope"/></svg>ใช้เวลาประมาณ 1 นาที</span>
+            <h1 class="page-title" data-anno="[01] หัวข้อหน้า">แบบประเมินความเสี่ยงและผลกระทบจากบุหรี่ไฟฟ้าด้วย AI</h1>
+            <p class="muted">ผลประเมินเป็นข้อมูลเบื้องต้นเพื่อการให้ความรู้ ไม่ใช่การวินิจฉัยทางการแพทย์</p>
+          </div>
+          <svg viewBox="0 0 320 220" class="illus page-illus" aria-hidden="true">
+            <defs><linearGradient id="scG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ee6c5"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs>
+            <rect x="70" y="14" width="180" height="196" rx="20" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+            <g transform="translate(110 40) scale(4.2)" fill="none" stroke="url(#scG)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v7M12 10l-2.5 2.5M12 10l2.5 2.5M9.5 7.5C6.5 6 3.8 9 3.2 13.5c-.4 3.6.8 6 3.2 6.4 2.4.4 3.8-1.3 3.8-3.9V9.5M14.5 7.5c3-1.5 5.7 1.5 6.3 6 .4 3.6-.8 6-3.2 6.4-2.4.4-3.8-1.3-3.8-3.9V9.5"/>
+            </g>
+            <rect class="scanline" x="80" y="40" width="160" height="4" rx="2" fill="#2ee6c5"/>
+            <g class="bars-anim"><rect x="94" y="160" width="132" height="8" rx="4" fill="var(--border-strong)"/><rect class="bar-fill" x="94" y="160" width="90" height="8" rx="4" fill="url(#scG)"/>
+              <rect x="94" y="180" width="80" height="8" rx="4" fill="var(--border-strong)"/></g>
+            <g class="float"><circle cx="270" cy="60" r="22" fill="#22c55e"/><path d="M260 60l7 7 13-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+          </svg>
+        </div>
       </div>
       <div class="container two-col">
         <form class="card form" id="assessForm" data-anno="[02] ช่องกรอกข้อมูลพื้นฐาน">
-          <h3>ข้อมูลพื้นฐาน</h3>
+          <div class="form-step"><span class="step-no">1</span><h3>ข้อมูลพื้นฐาน</h3></div>
           <div class="grid-2">
             <label class="field">อายุ (ปี)
               <input type="number" name="age" min="10" max="99" required value="20">
@@ -169,7 +320,7 @@
               </select>
             </label>
           </div>
-          <h3>พฤติกรรมการสูบ</h3>
+          <div class="form-step"><span class="step-no">2</span><h3>พฤติกรรมการสูบ</h3></div>
           <div class="grid-2">
             <label class="field">ความถี่
               <select name="freq">
@@ -198,16 +349,16 @@
               </select>
             </label>
           </div>
-          <h3>อาการที่พบในช่วง 2 สัปดาห์ที่ผ่านมา</h3>
+          <div class="form-step"><span class="step-no">3</span><h3>อาการที่พบในช่วง 2 สัปดาห์ที่ผ่านมา</h3></div>
           <div class="check-grid" id="symptomList"></div>
-          <h3 class="danger-text">อาการที่ต้องระวังเป็นพิเศษ</h3>
+          <div class="form-step danger"><span class="step-no"><svg class="i"><use href="#i-alert"/></svg></span><h3>อาการที่ต้องระวังเป็นพิเศษ</h3></div>
           <div class="check-grid" id="redflagList"></div>
-          <button class="btn btn-primary btn-block btn-lg" type="submit">🤖 ให้ AI วิเคราะห์ผล</button>
+          <button class="btn btn-primary btn-xl btn-block" type="submit"><svg class="i"><use href="#i-sparkles"/></svg>ให้ AI วิเคราะห์ผล</button>
         </form>
 
-        <div class="stack" id="assessResult">
+        <div class="stack sticky" id="assessResult">
           <div class="card empty-state">
-            <span class="big-ico">🩺</span>
+            <svg class="i big-ico"><use href="#i-stethoscope"/></svg>
             <p>กรอกแบบประเมินด้านซ้าย แล้วกด <strong>ให้ AI วิเคราะห์ผล</strong><br>ผลลัพธ์จะแสดงที่นี่</p>
           </div>
         </div>
@@ -216,28 +367,41 @@
 
     <!-- ================= 4. PLANNER ================= -->
     <section class="view" id="view-planner">
-      <div class="container narrow-head">
-        <h1 class="page-title" data-anno="[01] หัวข้อหน้า">สร้างแผนลดและเลิกบุหรี่ไฟฟ้าเฉพาะบุคคล</h1>
-        <p class="muted">ตอบ 4 ข้อ แล้วให้ AI จัดตารางรายวันพร้อมวิธีรับมืออาการอยากนิโคติน</p>
+      <div class="page-hero">
+        <div class="container page-hero-inner">
+          <div>
+            <span class="kicker"><svg class="i"><use href="#i-compass"/></svg>ตอบ 4 ข้อ ใช้เวลา 1 นาที</span>
+            <h1 class="page-title" data-anno="[01] หัวข้อหน้า">สร้างแผนลดและเลิกบุหรี่ไฟฟ้าเฉพาะบุคคล</h1>
+            <p class="muted">AI จะจัดตารางรายวันพร้อมวิธีรับมืออาการอยากนิโคตินให้เหมาะกับคุณ</p>
+          </div>
+          <svg viewBox="0 0 320 220" class="illus page-illus" aria-hidden="true">
+            <defs><linearGradient id="pathG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#2ee6c5"/></linearGradient></defs>
+            <path id="roadPath" d="M20 200C80 200 60 130 130 130S190 60 250 60 290 30 300 24" fill="none" stroke="var(--border-strong)" stroke-width="16" stroke-linecap="round"/>
+            <path class="road-draw" d="M20 200C80 200 60 130 130 130S190 60 250 60 290 30 300 24" fill="none" stroke="url(#pathG)" stroke-width="6" stroke-linecap="round" stroke-dasharray="6 10"/>
+            <circle cx="20" cy="200" r="9" fill="#7c5cff"/><circle cx="130" cy="130" r="9" fill="#5b8cff"/><circle cx="250" cy="60" r="9" fill="#2ee6c5"/>
+            <g transform="translate(292 0)"><rect x="6" y="0" width="4" height="30" fill="var(--text)"/><path d="M10 2h26l-6 7 6 7H10z" fill="#ff6b8b"/></g>
+            <circle r="8" fill="#fff" stroke="#2ee6c5" stroke-width="4"><animateMotion dur="5s" repeatCount="indefinite" path="M20 200C80 200 60 130 130 130S190 60 250 60 290 30 300 24"/></circle>
+          </svg>
+        </div>
       </div>
       <form class="container planner" id="plannerForm">
         <fieldset class="card step" data-anno="[02] ตัวเลือกที่ 1 เป้าหมาย">
           <legend><span class="step-no">1</span> เป้าหมายของคุณ</legend>
           <div class="choice-grid">
             <label class="choice"><input type="radio" name="goal" value="reduce" checked>
-              <span><b>📉 ลดปริมาณทีละขั้น</b><small>ค่อย ๆ ลดจำนวนครั้งต่อวันจนเหลือศูนย์</small></span></label>
+              <span><svg class="i c-ico"><use href="#i-trendDown"/></svg><b>ลดปริมาณทีละขั้น</b><small>ค่อย ๆ ลดจำนวนครั้งต่อวันจนเหลือศูนย์</small></span></label>
             <label class="choice"><input type="radio" name="goal" value="quit">
-              <span><b>🎯 เลิกเด็ดขาดตามวันที่กำหนด</b><small>เตรียมตัว แล้วหยุดทันทีในวันที่เลือก</small></span></label>
+              <span><svg class="i c-ico"><use href="#i-target"/></svg><b>เลิกเด็ดขาดตามวันที่กำหนด</b><small>เตรียมตัว แล้วหยุดทันทีในวันที่เลือก</small></span></label>
           </div>
-          <div class="grid-2">
+          <div class="grid-3">
             <label class="field">ปัจจุบันสูบประมาณกี่ครั้ง (รอบ) ต่อวัน
               <input type="number" name="baseline" min="1" max="200" value="15" required>
             </label>
-            <label class="field quit-only" hidden>วันเลิกเด็ดขาด
-              <input type="date" name="quitDate">
-            </label>
             <label class="field">ค่าใช้จ่ายเฉลี่ยต่อวัน (บาท)
               <input type="number" name="dailySpend" min="0" max="5000" value="60">
+            </label>
+            <label class="field quit-only" hidden>วันเลิกเด็ดขาด
+              <input type="date" name="quitDate">
             </label>
           </div>
         </fieldset>
@@ -246,11 +410,11 @@
           <legend><span class="step-no">2</span> ระดับความเข้มข้นและแรงจูงใจ</legend>
           <div class="choice-grid three">
             <label class="choice"><input type="radio" name="intensity" value="gentle">
-              <span><b>🌱 ค่อยเป็นค่อยไป</b><small>ลดช้าช่วงแรก เหมาะกับผู้ติดมาก</small></span></label>
+              <span><svg class="i c-ico"><use href="#i-leaf"/></svg><b>ค่อยเป็นค่อยไป</b><small>ลดช้าช่วงแรก เหมาะกับผู้ติดมาก</small></span></label>
             <label class="choice"><input type="radio" name="intensity" value="standard" checked>
-              <span><b>⚖️ มาตรฐาน</b><small>ลดสม่ำเสมอทุกวัน</small></span></label>
+              <span><svg class="i c-ico"><use href="#i-scale"/></svg><b>มาตรฐาน</b><small>ลดสม่ำเสมอทุกวัน</small></span></label>
             <label class="choice"><input type="radio" name="intensity" value="intense">
-              <span><b>🔥 เข้มข้น</b><small>ลดเร็วช่วงแรก ใช้วินัยสูง</small></span></label>
+              <span><svg class="i c-ico"><use href="#i-flame"/></svg><b>เข้มข้น</b><small>ลดเร็วช่วงแรก ใช้วินัยสูง</small></span></label>
           </div>
           <p class="sub-label">แรงจูงใจ (เลือกได้หลายข้อ)</p>
           <div class="chip-select" id="motivationList"></div>
@@ -259,9 +423,9 @@
         <fieldset class="card step" data-anno="[04] ตัวเลือกที่ 3 ระยะเวลา">
           <legend><span class="step-no">3</span> ระยะเวลาของแผน</legend>
           <div class="choice-grid three">
-            <label class="choice"><input type="radio" name="days" value="14"><span><b>14 วัน</b><small>เร่งรัด</small></span></label>
-            <label class="choice"><input type="radio" name="days" value="30" checked><span><b>30 วัน</b><small>แนะนำ</small></span></label>
-            <label class="choice"><input type="radio" name="days" value="60"><span><b>60 วัน</b><small>ยืดหยุ่น มั่นคง</small></span></label>
+            <label class="choice"><input type="radio" name="days" value="14"><span><b class="big">14 วัน</b><small>เร่งรัด</small></span></label>
+            <label class="choice"><input type="radio" name="days" value="30" checked><span><b class="big">30 วัน</b><small>แนะนำ</small></span></label>
+            <label class="choice"><input type="radio" name="days" value="60"><span><b class="big">60 วัน</b><small>ยืดหยุ่น มั่นคง</small></span></label>
           </div>
         </fieldset>
 
@@ -272,7 +436,7 @@
 
         <div class="planner-submit" data-anno="[06] ปุ่ม ให้ AI สร้างแผน">
           <p class="form-error" id="plannerError" role="alert"></p>
-          <button class="btn btn-primary btn-lg" type="submit">🤖 ให้ AI สร้างแผน</button>
+          <button class="btn btn-primary btn-xl magnetic" type="submit"><svg class="i"><use href="#i-sparkles"/></svg>ให้ AI สร้างแผน</button>
         </div>
       </form>
     </section>
@@ -284,17 +448,86 @@
 
     <!-- ================= 7. HUB ================= -->
     <section class="view" id="view-hub">
-      <div class="container narrow-head">
-        <h1 class="page-title" data-anno="[01] หัวข้อหน้า">คลังความรู้และสื่อประชาสัมพันธ์ (PR &amp; Media Kit)</h1>
-        <p class="muted">ดาวน์โหลดโปสเตอร์ความละเอียดสูง หรือคัดลอกข้อความโพสต์ไปเผยแพร่ต่อได้ทันที</p>
+      <div class="page-hero">
+        <div class="container page-hero-inner">
+          <div>
+            <span class="kicker"><svg class="i"><use href="#i-megaphone"/></svg>PR &amp; Media Kit</span>
+            <h1 class="page-title" data-anno="[01] หัวข้อหน้า">คลังความรู้และสื่อประชาสัมพันธ์</h1>
+            <p class="muted">สื่อทุกชิ้นใช้ได้ฟรีเพื่อการรณรงค์ ดาวน์โหลดภาพความละเอียดสูง คัดลอกข้อความโพสต์ หรือสร้างภาพเคลื่อนไหวของคุณเอง</p>
+            <ol class="howto">
+              <li><span>1</span>เลือกสื่อที่ต้องการ</li>
+              <li><span>2</span>ดาวน์โหลดภาพ หรือสร้างวิดีโอ</li>
+              <li><span>3</span>โพสต์พร้อม <b>#ควันหวานพิษไม่หวาน</b></li>
+            </ol>
+          </div>
+          <svg viewBox="0 0 320 220" class="illus page-illus" aria-hidden="true">
+            <defs><linearGradient id="mgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ee6c5"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs>
+            <g class="float slow"><rect x="196" y="20" width="76" height="96" rx="10" fill="#ff6b8b" transform="rotate(10 234 68)"/><rect x="214" y="40" width="40" height="6" rx="3" fill="#fff" fill-opacity=".8" transform="rotate(10 234 68)"/></g>
+            <g class="float"><rect x="230" y="96" width="70" height="88" rx="10" fill="#7c5cff" transform="rotate(-8 265 140)"/><rect x="244" y="150" width="40" height="6" rx="3" fill="#fff" fill-opacity=".8" transform="rotate(-8 265 140)"/></g>
+            <g class="shake">
+              <path d="M40 100v40h22l70 40V60L62 100z" fill="url(#mgG)"/>
+              <rect x="50" y="140" width="18" height="44" rx="6" fill="url(#mgG)"/>
+            </g>
+            <path class="wave w1" d="M150 92a40 40 0 0 1 0 56" fill="none" stroke="#2ee6c5" stroke-width="6" stroke-linecap="round"/>
+            <path class="wave w2" d="M168 74a66 66 0 0 1 0 92" fill="none" stroke="#2ee6c5" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
       </div>
       <div class="container">
+        <!-- Animated poster studio -->
+        <section class="studio card" id="studio" data-anno="[05] สตูดิโอภาพเคลื่อนไหว">
+          <div class="studio-preview">
+            <canvas id="studioCanvas" width="1080" height="1350" aria-label="ตัวอย่างภาพเคลื่อนไหว"></canvas>
+            <div class="rec-badge" id="recBadge" hidden><span class="rec-dot"></span>กำลังบันทึกวิดีโอ <b id="recPct">0%</b></div>
+          </div>
+          <div class="studio-panel">
+            <span class="kicker"><svg class="i"><use href="#i-video"/></svg>ใหม่</span>
+            <h2 class="section-title">สตูดิโอภาพเคลื่อนไหว</h2>
+            <p class="muted">เลือกแม่แบบ ปรับข้อความและสไตล์การเคลื่อนไหว แล้วดาวน์โหลดเป็นวิดีโอสั้น 6 วินาที (1080×1350) สำหรับ Reels, TikTok และสตอรี</p>
+            <label class="field">แม่แบบ
+              <select id="stTemplate"></select>
+            </label>
+            <div class="grid-2">
+              <label class="field">หัวข้อบรรทัด 1<input type="text" id="stHead" maxlength="24"></label>
+              <label class="field">หัวข้อบรรทัด 2<input type="text" id="stHead2" maxlength="28"></label>
+            </div>
+            <label class="field">ข้อความรอง<input type="text" id="stSub" maxlength="80"></label>
+            <p class="sub-label">สไตล์การเคลื่อนไหว</p>
+            <div class="seg wide" id="stStyle">
+              <button type="button" data-style="rise" class="active">ลอยขึ้น</button>
+              <button type="button" data-style="zoom">ซูมเด้ง</button>
+              <button type="button" data-style="smoke">ควันจาง</button>
+            </div>
+            <p class="sub-label">โทนสี</p>
+            <div class="swatches" id="stSwatches"></div>
+            <div class="studio-actions">
+              <button class="btn btn-primary btn-lg" type="button" id="stRecord"><svg class="i"><use href="#i-video"/></svg>ดาวน์โหลดวิดีโอ</button>
+              <button class="btn btn-outline btn-lg" type="button" id="stPng"><svg class="i"><use href="#i-image"/></svg>ดาวน์โหลด PNG</button>
+              <button class="btn btn-ghost btn-lg" type="button" id="stReplay"><svg class="i"><use href="#i-refresh"/></svg>เล่นใหม่</button>
+            </div>
+            <p class="small muted" id="stNote"></p>
+          </div>
+        </section>
+
         <div class="filter-bar" id="hubFilters" role="tablist" data-anno="[02] แถบตัวกรองหมวดหมู่"></div>
         <div class="media-grid" id="mediaGrid" data-anno="[03] การ์ดสื่อประชาสัมพันธ์"></div>
 
+        <div class="brandkit card" data-reveal>
+          <div>
+            <h2 class="section-title">ชุดแบรนด์แคมเปญ</h2>
+            <p class="muted">ใช้สี โลโก้ และแฮชแท็กเดียวกัน เพื่อให้สื่อทุกชิ้นจดจำได้ว่าเป็นแคมเปญเดียวกัน</p>
+          </div>
+          <div class="kit-row">
+            <div class="kit-colors"><span style="background:#2ee6c5" title="#2EE6C5"></span><span style="background:#7c5cff" title="#7C5CFF"></span><span style="background:#ff6b8b" title="#FF6B8B"></span><span style="background:#070b18" title="#070B18"></span></div>
+            <a class="btn btn-outline btn-sm" href="assets/logo.svg" download="NOVAI-logo.svg"><svg class="i"><use href="#i-download"/></svg>โลโก้ (SVG)</a>
+            <button class="btn btn-outline btn-sm" type="button" id="copyTags"><svg class="i"><use href="#i-copy"/></svg>คัดลอกแฮชแท็ก</button>
+          </div>
+        </div>
+
         <div class="card calc" id="calc" data-anno="[04] เครื่องมือคำนวณผลลัพธ์">
           <div>
-            <h2>💰 คำนวณเงินออมและวันปลอดบุหรี่ไฟฟ้า</h2>
+            <span class="kicker"><svg class="i"><use href="#i-coins"/></svg>เครื่องมือคำนวณ</span>
+            <h2 class="section-title">เงินออมและวันปลอดบุหรี่ไฟฟ้า</h2>
             <div class="grid-2">
               <label class="field">ค่าใช้จ่ายต่อวัน (บาท)<input type="number" id="calcSpend" min="0" value="60"></label>
               <label class="field">วันที่เริ่มเลิก<input type="date" id="calcStart"></label>
@@ -312,35 +545,40 @@
 
     <!-- ================= HELP ================= -->
     <section class="view" id="view-help">
-      <div class="container narrow-head">
-        <h1 class="page-title">ติดต่อ / ขอความช่วยเหลือ</h1>
-        <p class="muted">ไม่ต้องเลิกคนเดียว มีผู้เชี่ยวชาญพร้อมช่วยฟรี</p>
+      <div class="page-hero">
+        <div class="container page-hero-inner">
+          <div>
+            <span class="kicker"><svg class="i"><use href="#i-phone"/></svg>ไม่ต้องเลิกคนเดียว</span>
+            <h1 class="page-title">ติดต่อ / ขอความช่วยเหลือ</h1>
+            <p class="muted">มีผู้เชี่ยวชาญพร้อมช่วยคุณฟรี ทุกช่องทางด้านล่าง</p>
+          </div>
+        </div>
       </div>
       <div class="container">
         <div class="hotline-grid">
-          <a class="hotline" href="tel:1600"><span class="hl-num">1600</span><span>สายด่วนเลิกบุหรี่ (ศูนย์บริการเลิกยาสูบทางโทรศัพท์แห่งชาติ) โทรฟรี</span></a>
-          <a class="hotline" href="tel:1323"><span class="hl-num">1323</span><span>สายด่วนสุขภาพจิต กรมสุขภาพจิต — เมื่อเครียดหรือกังวลมาก</span></a>
-          <a class="hotline danger" href="tel:1669"><span class="hl-num">1669</span><span>เจ็บป่วยฉุกเฉิน — หายใจลำบาก เจ็บหน้าอก ไอเป็นเลือด</span></a>
+          <a class="hotline tilt" href="tel:1600"><span class="hl-ico"><svg class="i"><use href="#i-phone"/></svg></span><span class="hl-num">1600</span><span>สายด่วนเลิกบุหรี่ (ศูนย์บริการเลิกยาสูบทางโทรศัพท์แห่งชาติ) โทรฟรี</span><span class="hl-go">โทรเลย<svg class="i"><use href="#i-arrowRight"/></svg></span></a>
+          <a class="hotline tilt" href="tel:1323"><span class="hl-ico"><svg class="i"><use href="#i-heart"/></svg></span><span class="hl-num">1323</span><span>สายด่วนสุขภาพจิต กรมสุขภาพจิต เมื่อเครียดหรือกังวลมาก</span><span class="hl-go">โทรเลย<svg class="i"><use href="#i-arrowRight"/></svg></span></a>
+          <a class="hotline danger tilt" href="tel:1669"><span class="hl-ico"><svg class="i"><use href="#i-hospital"/></svg></span><span class="hl-num">1669</span><span>เจ็บป่วยฉุกเฉิน หายใจลำบาก เจ็บหน้าอก ไอเป็นเลือด</span><span class="hl-go">โทรเลย<svg class="i"><use href="#i-arrowRight"/></svg></span></a>
         </div>
         <div class="two-col">
           <div class="card">
-            <h2>🏥 เมื่อไรควรไปพบแพทย์</h2>
-            <ul class="ticks">
+            <h2><svg class="i h-ico"><use href="#i-hospital"/></svg>เมื่อไรควรไปพบแพทย์</h2>
+            <ul class="ticks warn">
               <li>หายใจหอบเหนื่อยแม้ขณะนั่งพัก หรือเจ็บแน่นหน้าอก</li>
               <li>ไอเป็นเลือด หรือไอเรื้อรังเกิน 3 สัปดาห์</li>
               <li>มีไข้ร่วมกับหายใจลำบากหลังใช้บุหรี่ไฟฟ้า</li>
               <li>ใจสั่น เวียนศีรษะ หรือหน้ามืดบ่อย</li>
             </ul>
-            <p class="muted">สามารถขอรับบริการ “คลินิกฟ้าใส” (คลินิกเลิกบุหรี่) ได้ที่โรงพยาบาลรัฐใกล้บ้าน หรือสอบถามที่ 1600</p>
+            <p class="muted">ขอรับบริการ “คลินิกฟ้าใส” (คลินิกเลิกบุหรี่) ได้ที่โรงพยาบาลรัฐใกล้บ้าน หรือสอบถามที่ 1600</p>
           </div>
           <form class="card form" id="contactForm">
-            <h2>✉️ ฝากข้อความถึงทีมแคมเปญ</h2>
+            <h2><svg class="i h-ico"><use href="#i-mail"/></svg>ฝากข้อความถึงทีมแคมเปญ</h2>
             <label class="field">ชื่อ (ไม่บังคับ)<input type="text" name="name" maxlength="60"></label>
             <label class="field">หัวข้อ
               <select name="topic"><option>ขอสื่อไปเผยแพร่ในโรงเรียน/องค์กร</option><option>ขอคำแนะนำการเลิก</option><option>แจ้งข้อมูลผิดพลาด</option><option>อื่น ๆ</option></select>
             </label>
             <label class="field">ข้อความ<textarea name="msg" rows="4" required maxlength="1000"></textarea></label>
-            <button class="btn btn-primary" type="submit">เปิดอีเมลเพื่อส่งข้อความ</button>
+            <button class="btn btn-primary btn-lg" type="submit"><svg class="i"><use href="#i-mail"/></svg>เปิดอีเมลเพื่อส่งข้อความ</button>
             <p class="muted small">ระบบจะเปิดแอปอีเมลของคุณพร้อมข้อความที่กรอก</p>
           </form>
         </div>
@@ -349,45 +587,53 @@
 
     <!-- ================= 9. SETTINGS ================= -->
     <section class="view" id="view-settings">
-      <div class="container narrow-head">
-        <h1 class="page-title">ตั้งค่า</h1>
+      <div class="page-hero">
+        <div class="container page-hero-inner">
+          <div><span class="kicker"><svg class="i"><use href="#i-sliders"/></svg>ปรับแต่ง</span><h1 class="page-title">ตั้งค่า</h1></div>
+        </div>
       </div>
       <div class="container settings">
         <div class="card setting-row" data-anno="[01] โหมดการแสดงผล">
-          <div><h3>🌗 โหมดการแสดงผล</h3><p class="muted">สลับธีมมืด/สว่าง</p></div>
+          <span class="s-ico"><svg class="i"><use href="#i-sun"/></svg></span>
+          <div class="s-text"><h3>โหมดการแสดงผล</h3><p class="muted">สลับธีมมืด/สว่าง</p></div>
           <div class="seg" id="themeSeg">
-            <button type="button" data-theme-set="dark">มืด</button>
-            <button type="button" data-theme-set="light">สว่าง</button>
+            <button type="button" data-theme-set="dark"><svg class="i"><use href="#i-moon"/></svg>มืด</button>
+            <button type="button" data-theme-set="light"><svg class="i"><use href="#i-sun"/></svg>สว่าง</button>
           </div>
         </div>
         <div class="card setting-row" data-anno="[02] เลือกภาษา">
-          <div><h3>🌐 ภาษา</h3><p class="muted">ภาษาของเมนูและปุ่มหลัก</p></div>
+          <span class="s-ico"><svg class="i"><use href="#i-globe"/></svg></span>
+          <div class="s-text"><h3>ภาษา</h3><p class="muted">ภาษาของเมนูและปุ่มหลัก</p></div>
           <div class="seg" id="langSeg">
             <button type="button" data-lang-set="th">ไทย</button>
             <button type="button" data-lang-set="en">English</button>
           </div>
         </div>
         <div class="card setting-row" data-anno="[03] การแจ้งเตือนรายวัน">
-          <div><h3>🔔 การแจ้งเตือนรายวัน</h3><p class="muted">เตือนให้เช็กอินแผนเมื่อเปิดเว็บและยังไม่ได้เช็กอินวันนี้</p></div>
+          <span class="s-ico"><svg class="i"><use href="#i-bell"/></svg></span>
+          <div class="s-text"><h3>การแจ้งเตือนรายวัน</h3><p class="muted">เตือนให้เช็กอินแผนเมื่อเปิดเว็บและยังไม่ได้เช็กอินวันนี้</p></div>
           <div class="row-gap">
             <input type="time" id="notifyTime" value="20:00" aria-label="เวลาแจ้งเตือน">
             <label class="switch"><input type="checkbox" id="notifyToggle"><span></span></label>
           </div>
         </div>
         <div class="card setting-row" data-anno="[04] คำอธิบายส่วนประกอบ">
-          <div><h3>ⓘ แสดงคำอธิบายส่วนประกอบ</h3><p class="muted">แสดงป้ายหมายเลข [01] [02] … กำกับแต่ละส่วนของหน้า</p></div>
+          <span class="s-ico"><svg class="i"><use href="#i-info"/></svg></span>
+          <div class="s-text"><h3>แสดงคำอธิบายส่วนประกอบ</h3><p class="muted">แสดงป้ายหมายเลข [01] [02] … กำกับแต่ละส่วนของหน้า</p></div>
           <label class="switch"><input type="checkbox" id="annoSwitch"><span></span></label>
         </div>
         <div class="card setting-row" data-anno="[05] จัดการ/ลบข้อมูลส่วนตัว">
-          <div><h3>🗂️ จัดการข้อมูลส่วนตัว</h3><p class="muted">ข้อมูลอยู่บนอุปกรณ์นี้เท่านั้น ส่งออกเป็นไฟล์หรือลบทิ้งได้</p></div>
+          <span class="s-ico"><svg class="i"><use href="#i-shield"/></svg></span>
+          <div class="s-text"><h3>จัดการข้อมูลส่วนตัว</h3><p class="muted">ข้อมูลอยู่บนอุปกรณ์นี้เท่านั้น ส่งออกเป็นไฟล์หรือลบทิ้งได้</p></div>
           <div class="row-gap wrap">
-            <button class="btn btn-ghost btn-sm" type="button" id="exportData">⬇️ ส่งออกข้อมูล</button>
-            <button class="btn btn-ghost btn-sm" type="button" id="logoutBtn">ออกจากระบบ</button>
-            <button class="btn btn-danger btn-sm" type="button" id="deleteData">🗑️ ลบข้อมูลทั้งหมด</button>
+            <button class="btn btn-outline btn-sm" type="button" id="exportData"><svg class="i"><use href="#i-download"/></svg>ส่งออกข้อมูล</button>
+            <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">ออกจากระบบ</button>
+            <button class="btn btn-danger btn-sm" type="button" id="deleteData"><svg class="i"><use href="#i-trash"/></svg>ลบข้อมูลทั้งหมด</button>
           </div>
         </div>
         <div class="card setting-row" data-anno="[06] ผู้ช่วย AI">
-          <div><h3>🤖 ผู้ช่วย AI</h3><p class="muted">เปิดหน้าต่างแชตถาม-ตอบเรื่องบุหรี่ไฟฟ้า</p></div>
+          <span class="s-ico"><svg class="i"><use href="#i-message"/></svg></span>
+          <div class="s-text"><h3>ผู้ช่วย AI</h3><p class="muted">เปิดหน้าต่างแชตถาม-ตอบเรื่องบุหรี่ไฟฟ้า</p></div>
           <button class="btn btn-primary btn-sm" type="button" data-open-chat>เปิดแชต</button>
         </div>
       </div>
@@ -396,9 +642,10 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div>
-        <strong>NOVAI</strong> — Website Public Relations Media Campaign E-Cigarette AI-Powered<br>
-        <span class="muted small">เนื้อหาเพื่อการรณรงค์และให้ความรู้ ไม่ใช่คำวินิจฉัยทางการแพทย์ · สายด่วนเลิกบุหรี่ 1600</span>
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="" width="40" height="40">
+        <div><strong>NOVAI</strong> — Website Public Relations Media Campaign E-Cigarette AI-Powered<br>
+        <span class="muted small">เนื้อหาเพื่อการรณรงค์และให้ความรู้ ไม่ใช่คำวินิจฉัยทางการแพทย์ · สายด่วนเลิกบุหรี่ 1600</span></div>
       </div>
       <div class="footer-links">
         <a href="#/learn">รู้ทันพิษภัย</a><a href="#/hub">คลังสื่อ</a><a href="#/help">ขอความช่วยเหลือ</a><a href="#/settings">ตั้งค่า</a>
@@ -406,59 +653,66 @@
     </div>
   </footer>
 
-  <!-- ================= 7. FLOATING CHATBOT ================= -->
+  <!-- ================= FLOATING CHATBOT ================= -->
   <button class="chat-fab" id="chatFab" type="button" aria-label="เปิดแชตบอต AI" data-anno="[07] ปุ่มลอยแชตบอต AI">
-    <span class="fab-ico">💬</span><span class="fab-label">ถาม AI</span>
+    <svg class="i"><use href="#i-message"/></svg><span class="fab-label" data-i18n="askAI">ถาม AI</span>
   </button>
   <aside class="chat" id="chat" aria-label="แชตบอต AI" hidden>
     <header class="chat-head">
-      <div class="chat-id"><img src="assets/logo.svg" alt="" width="32" height="32"><div><strong>NOVAI Assistant</strong><small>ตอบเรื่องบุหรี่ไฟฟ้า · การเลิก · อาการ</small></div></div>
-      <button class="icon-btn" id="chatClose" type="button" aria-label="ปิดแชต">✕</button>
+      <div class="chat-id"><img src="assets/logo.svg" alt="" width="36" height="36"><div><strong>NOVAI Assistant</strong><small><span class="online"></span>ตอบเรื่องบุหรี่ไฟฟ้า · การเลิก · อาการ</small></div></div>
+      <button class="icon-btn" id="chatClose" type="button" aria-label="ปิดแชต"><svg class="i"><use href="#i-x"/></svg></button>
     </header>
     <div class="chat-body" id="chatBody" aria-live="polite"></div>
     <div class="chat-quick" id="chatQuick"></div>
     <form class="chat-input" id="chatForm">
-      <input type="text" id="chatText" placeholder="พิมพ์คำถาม เช่น บุหรี่ไฟฟ้าอันตรายกว่าบุหรี่มวนไหม" autocomplete="off" maxlength="300">
-      <button class="btn btn-primary" type="submit" aria-label="ส่ง">➤</button>
+      <input type="text" id="chatText" placeholder="พิมพ์คำถาม เช่น บุหรี่ไฟฟ้าอันตรายไหม" autocomplete="off" maxlength="300">
+      <button class="btn btn-primary" type="submit" aria-label="ส่ง"><svg class="i"><use href="#i-arrowRight"/></svg></button>
     </form>
   </aside>
 
   <!-- ================= 6. CRAVING MODE ================= -->
   <div class="craving" id="craving" role="dialog" aria-modal="true" aria-labelledby="cravingTitle" hidden>
     <div class="craving-inner">
-      <button class="btn btn-ghost craving-exit" id="cravingExit" type="button" data-anno="[01] ปุ่มออกจากโหมด">✕ ออกจากโหมด / กลับหน้าหลัก</button>
+      <button class="btn btn-outline craving-exit" id="cravingExit" type="button" data-anno="[01] ปุ่มออกจากโหมด"><svg class="i"><use href="#i-x"/></svg>ออกจากโหมด / กลับหน้าหลัก</button>
       <div class="craving-head" data-anno="[02] หัวข้อและคำแนะนำสั้น ๆ">
         <h2 id="cravingTitle">หายใจลึก ๆ ช้า ๆ</h2>
         <p>อาการอยากนิโคตินมักจะลดลงเองภายใน 2–3 นาที เราจะผ่านมันไปด้วยกัน</p>
       </div>
       <div class="breath-zone" data-anno="[03] ตัวจับเวลา / จังหวะหายใจ">
-        <div class="breath-circle" id="breathCircle"><span id="breathText">พร้อม</span><small id="breathCount"></small></div>
+        <div class="breath-wrap">
+          <span class="ripple"></span><span class="ripple d2"></span>
+          <div class="breath-circle" id="breathCircle"><span id="breathText">พร้อม</span><small id="breathCount"></small></div>
+        </div>
         <div class="breath-controls">
           <div class="seg" id="patternSeg">
             <button type="button" data-pattern="box" class="active">Box 4-4-4-4</button>
             <button type="button" data-pattern="478">4-7-8</button>
           </div>
           <div class="timer" id="cravingTimer">03:00</div>
-          <button class="btn btn-primary" id="breathStart" type="button">▶ เริ่ม</button>
+          <button class="btn btn-primary btn-xl" id="breathStart" type="button"><svg class="i"><use href="#i-play"/></svg>เริ่ม</button>
         </div>
       </div>
       <div class="craving-support" data-anno="[04] ข้อความให้กำลังใจและทางเลือกทดแทน">
         <p class="cheer" id="cheerText">ทุกครั้งที่คุณผ่านช่วงอยากได้ สมองจะเรียนรู้ว่ามันไม่จำเป็นต้องพึ่งนิโคติน</p>
         <div class="alt-grid">
-          <span>🧊 ดื่มน้ำเย็นช้า ๆ</span><span>🚶 ลุกเดินเปลี่ยนบรรยากาศ 5 นาที</span>
-          <span>🍬 เคี้ยวหมากฝรั่ง/ผลไม้</span><span>✋ บีบลูกบอลหรือทำอะไรกับมือ</span>
+          <span><svg class="i"><use href="#i-droplet"/></svg>ดื่มน้ำเย็นช้า ๆ</span>
+          <span><svg class="i"><use href="#i-run"/></svg>ลุกเดินเปลี่ยนบรรยากาศ 5 นาที</span>
+          <span><svg class="i"><use href="#i-leaf"/></svg>เคี้ยวหมากฝรั่ง/ผลไม้</span>
+          <span><svg class="i"><use href="#i-hand"/></svg>บีบลูกบอลหรือทำอะไรกับมือ</span>
         </div>
         <div class="row-gap wrap center">
-          <button class="btn btn-accent" id="cravingWin" type="button">✅ ผ่านช่วงอยากได้แล้ว!</button>
-          <button class="btn btn-ghost" id="cravingChat" type="button">💬 ทักคุยกับ AI</button>
-          <a class="btn btn-ghost" href="tel:1600">📞 โทร 1600</a>
+          <button class="btn btn-accent btn-lg" id="cravingWin" type="button"><svg class="i"><use href="#i-checkCircle"/></svg>ผ่านช่วงอยากได้แล้ว</button>
+          <button class="btn btn-outline btn-lg" id="cravingChat" type="button"><svg class="i"><use href="#i-message"/></svg>ทักคุยกับ AI</button>
+          <a class="btn btn-outline btn-lg" href="tel:1600"><svg class="i"><use href="#i-phone"/></svg>โทร 1600</a>
         </div>
       </div>
     </div>
   </div>
 
+  <canvas id="confetti" aria-hidden="true"></canvas>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="assets/icons.js"></script>
   <script src="assets/data.js"></script>
   <script src="assets/app.js"></script>
 </body>
